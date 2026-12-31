@@ -26,7 +26,7 @@ h1{font-size:40px;line-height:1.2;margin:8px 0;letter-spacing:-.02em}
 .bigbtn:active{transform:translateY(4px);box-shadow:0 3px 0 #581c8740}
 .bigbtn.alt{background:#fff;color:var(--main);border:3px solid var(--main2);box-shadow:0 7px 0 #581c8726}
 .how{font-size:21px;color:#4c355e;font-weight:700;margin:18px 0 0}
-.example{font-size:44px;letter-spacing:10px;background:#fff;border:2px dashed #c084fc;border-radius:20px;padding:12px;margin:16px 0 4px}
+.example{font-size:44px;letter-spacing:10px;background:#fff;border:2px dashed #c084fc;border-radius:20px;padding:12px;margin:16px 0 4px}.example.eximg{display:grid;grid-template-columns:repeat(2,78px);gap:8px 14px;justify-content:center;letter-spacing:0}.example.eximg img{width:78px;height:78px;border-radius:14px;display:block}.tile img{width:100%;max-width:124px;aspect-ratio:1;object-fit:contain;display:block;border-radius:14px;pointer-events:none}.tile .tname{display:block;font-size:22px;font-weight:900;line-height:1.15;color:var(--ink);margin-top:2px}.grid.g3 .tile img{max-width:88px}.grid.g3 .tile .tname{font-size:20px}.grid.g4 .tile img{max-width:62px}.grid.g4 .tile .tname{display:none}
 .hidden{display:none!important}
 .stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:12px 0 10px}
 .stat{background:#fff;border:2px solid #e9d5ff;border-radius:18px;padding:8px 2px;text-align:center}
@@ -40,7 +40,7 @@ h1{font-size:40px;line-height:1.2;margin:8px 0;letter-spacing:-.02em}
 .grid.g2{grid-template-columns:repeat(2,1fr)}
 .grid.g3{grid-template-columns:repeat(3,1fr)}
 .grid.g4{grid-template-columns:repeat(4,1fr);gap:10px}
-.tile{border:4px solid #e9d5ff;border-radius:24px;background:#fff;color:var(--ink);font-weight:900;min-height:96px;aspect-ratio:1;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 0 #581c8722;font-family:inherit;padding:4px}
+.tile{border:4px solid #e9d5ff;border-radius:24px;background:#fff;color:var(--ink);font-weight:900;min-height:96px;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 0 #581c8722;font-family:inherit;padding:4px}
 .tile:active{transform:translateY(3px);box-shadow:0 3px 0 #581c8722}
 .grid.g2 .tile{font-size:76px}
 .grid.g3 .tile{font-size:58px}
@@ -72,8 +72,8 @@ footer{margin-top:auto;padding-top:18px;text-align:center;font-size:20px;line-he
   <div class="emoji" aria-hidden="true">🔍</div>
   <h1>다른 그림·글자<br>하나 찾기</h1>
   <p class="sub">똑같은 것들 사이에서<br>다른 하나를 찾아 눌러 주세요.<br>모두 9문제예요.</p>
-  <div class="example" aria-hidden="true">🍎 🍎<br>🍎 🍏</div>
-  <p class="how">위 그림에서는 초록 사과가 달라요.<br>처음은 쉬운 4칸부터, 점점 칸이 늘어나요.</p>
+  <div class="example eximg" aria-hidden="true"><img src="assets/ic-godeumusin.webp" alt=""><img src="assets/ic-godeumusin.webp" alt=""><img src="assets/ic-godeumusin.webp" alt=""><img src="assets/ic-jipsin.webp" alt=""></div>
+  <p class="how">위 그림에서는 짚신이 달라요.<br>처음은 쉬운 4칸부터, 점점 칸이 늘어나요.</p>
   <div style="margin-top:16px"><span class="record" id="recordHome">오늘 0번 · 최고 별 0개</span></div>
   <button class="bigbtn" id="startBtn">▶ 시작하기</button>
 </section>
@@ -107,12 +107,12 @@ footer{margin-top:auto;padding-top:18px;text-align:center;font-size:20px;line-he
 <script>
 "use strict";
 /* [똑같은 것, 다른 하나] — 단계별로 어려워집니다 */
-const STAGE1=[ /* 2x2 그림 위주 */
- ["🍎","🍏"],["🌸","🌺"],["⭐","🌟"],["🍊","🍋"],
- ["🚗","🚕"],["🍓","🍒"],["☀️","🌞"],["🎈","🎀"],["🐶","🐱"],["🌻","🌷"]
+const STAGE1=[ /* 2x2 그림 위주 — 그림은 워크북 화풍 한국형 아이콘 */
+ ["고무신","짚신"],["가마솥","주전자"],["장독대","물펌프"],["방패연","부채"],["붕어빵","군고구마"],
+ ["윷","복조리"],["뻥튀기","가래떡"],["한복","버선"],["연탄","라디오"],["시계","자전거"]
 ];
 const STAGE2=[ /* 3x3 그림+글자 */
- ["😀","😃"],["🍐","🍏"],["🌙","⭐"],["🍇","🍒"],
+ ["감","사과"],["무","당근"],["주전자","양은냄비"],["텔레비전","라디오"],
  ["산","살"],["강","감"],["밤","밥"],["손","솜"],["물","불"],["달","별"]
 ];
 const STAGE3=[ /* 4x4 닮은 글자 위주 */
@@ -120,6 +120,36 @@ const STAGE3=[ /* 4x4 닮은 글자 위주 */
  ["말","맑"],["별","벼"],["감","갑"],["문","물"],
  ["봄","봉"],["종","송"],["길","김"],["밤","방"]
 ];
+const IMG={
+ "고무신":"assets/ic-godeumusin.webp",
+ "짚신":"assets/ic-jipsin.webp",
+ "가마솥":"assets/ic-gamasot.webp",
+ "주전자":"assets/ic-jujeonja.webp",
+ "장독대":"assets/ic-jangdokdae.webp",
+ "물펌프":"assets/ic-mulpump.webp",
+ "방패연":"assets/ic-bangpaeyeon.webp",
+ "부채":"assets/ic-buchae.webp",
+ "붕어빵":"assets/ic-bungeoppang.webp",
+ "군고구마":"assets/ic-gungoguma.webp",
+ "윷":"assets/ic-yut.webp",
+ "복조리":"assets/ic-bokjori.webp",
+ "뻥튀기":"assets/ic-ppeongtwigi.webp",
+ "가래떡":"assets/ic-garaetteok.webp",
+ "한복":"assets/ic-hanbok.webp",
+ "버선":"assets/ic-beoseon.webp",
+ "연탄":"assets/ic-yeontan.webp",
+ "라디오":"assets/ic-radio.webp",
+ "시계":"assets/ic-sigye.webp",
+ "자전거":"assets/ic-jajeongeo.webp",
+ "감":"assets/ic-gam.webp",
+ "사과":"assets/ic-sagwa.webp",
+ "무":"assets/ic-mu.webp",
+ "당근":"assets/ic-danggeun.webp",
+ "양은냄비":"assets/ic-yang-eun-naembi.webp",
+ "텔레비전":"assets/ic-televijeon.webp"
+};
+/* 그림이 있으면 그림+이름, 없으면 글자 그대로 보여 줍니다. */
+function tileHTML(v){return IMG[v]?'<img src="'+IMG[v]+'" alt="" aria-hidden="true"><span class="tname">'+v+'</span>':v}
 const TOTAL=9;
 const PRAISE=["참 잘하셨어요!","맞혔어요, 눈썰미가 좋으세요!","척척 찾으시네요!","대단하세요!"];
 const ENCOURAGE=["괜찮아요. 다음 문제는 맞히실 거예요.","아쉬워요. 천천히 살펴보시면 돼요.","서두르지 않으셔도 돼요."];
@@ -187,8 +217,9 @@ function showQuestion(){
     const isOdd=(i===oddPos);
     const btn=document.createElement("button");
     btn.type="button";btn.className="tile";
-    btn.textContent=isOdd?odd:base;
-    btn.setAttribute("aria-label",(isOdd?odd:base)+" 칸");
+    btn.innerHTML=tileHTML(isOdd?odd:base);
+    btn.dataset.v=isOdd?odd:base;
+    btn.setAttribute("aria-label",(isOdd?odd:base)+(IMG[isOdd?odd:base]?" 그림":"")+" 칸");
     btn.onclick=()=>choose(btn,isOdd,q);
     grid.appendChild(btn);
   }
@@ -204,7 +235,7 @@ function choose(btn,isOdd,q){
     setTimeout(next,1600);
   }else{
     btn.classList.add("bad");
-    [...$("grid").children].forEach(b=>{if(b.textContent===q.pair[1])b.classList.add("reveal")});
+    [...$("grid").children].forEach(b=>{if(b.dataset.v===q.pair[1])b.classList.add("reveal")});
     $("feedback").innerHTML="💛 "+ENCOURAGE[Math.floor(Math.random()*ENCOURAGE.length)]+"<br>다른 하나는 노란 칸 「"+q.pair[1]+"」였어요.";
     badSound();
     setTimeout(next,2400);
